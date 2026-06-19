@@ -1,0 +1,15 @@
+# Core JAX + Flax NNX stack. Nothing exotic — these all have prebuilt TPU wheels.
+#
+# On a Colab/Kaggle TPU runtime, JAX is usually preinstalled with the correct
+# libtpu. If you need to (re)install for TPU explicitly, use:
+#     pip install -U "jax[tpu]" -f https://storage.googleapis.com/jax-releases/libtpu_releases.html
+# On CPU (local dev / quick checks), plain `pip install jax` is enough.
+
+jax>=0.4.30
+flax>=0.11.0          # provides flax.nnx; 0.11 changed optimizer.update(model, grads)
+optax>=0.2.2          # optimizers (AdamW, schedules, grad clipping)
+orbax-checkpoint>=0.6.0  # checkpoint save/restore
+numpy>=1.26
+
+# Zero extra tokenizer dependency: data.py ships a ~10-line char tokenizer.
+# (No tiktoken / datasets needed for the tiny char-level setup.)
