@@ -36,7 +36,7 @@ model or the training step.
 ### Free TPU (Colab / Kaggle / TRC v2-8)
 
 ```bash
-git clone <this-repo> tpu-llm-from-scratch && cd tpu-llm-from-scratch
+git clone https://github.com/keshan/tpu-llm-from-scratch.git tpu-llm-from-scratch && cd tpu-llm-from-scratch
 pip install -r requirements.txt        # JAX is usually preinstalled on TPU runtimes
 
 python train.py  --preset tiny         # ~10M params, trains in minutes on a v2-8
